@@ -1,0 +1,267 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:16px;font-size:13px;color:var(--color-text-primary)}
+.title{font-size:15px;font-weight:500;margin-bottom:14px;color:var(--color-text-primary)}
+.layer-label{font-size:11px;color:var(--color-text-tertiary);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.card{border-radius:8px;border:0.5px solid var(--color-border-tertiary);padding:8px 10px;min-width:110px;cursor:pointer;transition:border-color .15s}
+.card:hover{border-color:var(--color-border-secondary)}
+.card-title{font-weight:500;font-size:12px}
+.card-sub{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.card-fn{font-size:10px;color:var(--color-text-tertiary);margin-top:3px;font-family:var(--font-mono)}
+
+.c-entry{background:#EEEDFE;border-color:#AFA9EC}.c-entry .card-title{color:#3C3489}
+.c-entry .card-sub,.c-entry .card-fn{color:#534AB7}
+@media(prefers-color-scheme:dark){.c-entry{background:#26215C;border-color:#534AB7}.c-entry .card-title{color:#CECBF6}.c-entry .card-sub,.c-entry .card-fn{color:#AFA9EC}}
+
+.c-menu{background:#E1F5EE;border-color:#5DCAA5}.c-menu .card-title{color:#085041}
+.c-menu .card-sub{color:#0F6E56}
+@media(prefers-color-scheme:dark){.c-menu{background:#04342C;border-color:#1D9E75}.c-menu .card-title{color:#9FE1CB}.c-menu .card-sub{color:#5DCAA5}}
+
+.c-prg{background:#E6F1FB;border-color:#85B7EB}.c-prg .card-title{color:#0C447C}
+.c-prg .card-sub{color:#185FA5}.c-prg .card-fn{color:#378ADD}
+@media(prefers-color-scheme:dark){.c-prg{background:#042C53;border-color:#378ADD}.c-prg .card-title{color:#B5D4F4}.c-prg .card-sub{color:#85B7EB}.c-prg .card-fn{color:#B5D4F4}}
+
+.c-shared{background:#FAEEDA;border-color:#EF9F27}.c-shared .card-title{color:#633806}
+.c-shared .card-sub{color:#854F0B}.c-shared .card-fn{color:#BA7517}
+@media(prefers-color-scheme:dark){.c-shared{background:#412402;border-color:#BA7517}.c-shared .card-title{color:#FAC775}.c-shared .card-sub{color:#EF9F27}.c-shared .card-fn{color:#FAC775}}
+
+.c-db{background:#EAF3DE;border-color:#97C459}.c-db .card-title{color:#173404}
+.c-db .card-sub{color:#27500A}.c-db .card-fn{color:#3B6D11}
+@media(prefers-color-scheme:dark){.c-db{background:#173404;border-color:#639922}.c-db .card-title{color:#C0DD97}.c-db .card-sub{color:#97C459}.c-db .card-fn{color:#C0DD97}}
+
+.c-view{background:#FBEAF0;border-color:#ED93B1}.c-view .card-title{color:#4B1528}
+.c-view .card-sub{color:#993556}.c-view .card-fn{color:#D4537E}
+@media(prefers-color-scheme:dark){.c-view{background:#4B1528;border-color:#D4537E}.c-view .card-title{color:#F4C0D1}.c-view .card-sub{color:#ED93B1}.c-view .card-fn{color:#F4C0D1}}
+
+.c-util{background:#F1EFE8;border-color:#B4B2A9}.c-util .card-title{color:#2C2C2A}
+.c-util .card-sub{color:#5F5E5A}.c-util .card-fn{color:#888780}
+@media(prefers-color-scheme:dark){.c-util{background:#2C2C2A;border-color:#888780}.c-util .card-title{color:#D3D1C7}.c-util .card-sub{color:#B4B2A9}.c-util .card-fn{color:#D3D1C7}}
+
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:16px 0}
+.section{margin-bottom:16px}
+.section-header{font-size:12px;font-weight:500;color:var(--color-text-secondary);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.badge{font-size:10px;padding:1px 6px;border-radius:4px;font-weight:400}
+.badge-teal{background:#E1F5EE;color:#085041}
+.badge-blue{background:#E6F1FB;color:#0C447C}
+.badge-pink{background:#FBEAF0;color:#4B1528}
+.badge-amber{background:#FAEEDA;color:#633806}
+.badge-green{background:#EAF3DE;color:#173404}
+@media(prefers-color-scheme:dark){.badge-teal{background:#04342C;color:#9FE1CB}.badge-blue{background:#042C53;color:#B5D4F4}.badge-pink{background:#4B1528;color:#F4C0D1}.badge-amber{background:#412402;color:#FAC775}.badge-green{background:#173404;color:#C0DD97}}
+
+.arrow-down{color:var(--color-text-tertiary);font-size:16px;text-align:center;margin:4px 0}
+.db-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+</style>
+
+<div class="wrap">
+<div class="title">PA 프로그램 — 전체 구조 분석</div>
+
+<!-- Entry -->
+<div class="section">
+<div class="section-header">진입점 <span class="badge badge-teal">1개 파일</span></div>
+<div class="row">
+  <div class="card c-entry" style="min-width:180px">
+    <div class="card-title">PA.PRG</div>
+    <div class="card-sub">프로그램 시작, 메인 메뉴 루프</div>
+    <div class="card-fn">Main() · GlobalMemo() · ArrangeDB() · NewIndex()</div>
+  </div>
+</div>
+</div>
+
+<div class="arrow-down">↓ 메뉴 선택</div>
+
+<!-- Core Business Logic -->
+<div class="section">
+<div class="section-header">핵심 업무 모듈 <span class="badge badge-blue">8개 파일</span></div>
+<div class="row">
+  <div class="card c-prg">
+    <div class="card-title">REGICODE.PRG</div>
+    <div class="card-sub">① 기초코드관리</div>
+    <div class="card-fn">Regi_Code(1~6)<br>WorkCode · SizeCode · PricePerCode<br>DPCode · CashIOCode · ZipCode</div>
+  </div>
+  <div class="card c-prg">
+    <div class="card-title">CUST_IN.PRG</div>
+    <div class="card-sub">② 고객 접수</div>
+    <div class="card-fn">Custom_In() · PrnReceipt()<br>PManager · FindName<br>InitNo · HandleWriteError</div>
+  </div>
+  <div class="card c-prg">
+    <div class="card-title">CUST_OUT.PRG</div>
+    <div class="card-sub">② 고객 출고</div>
+    <div class="card-fn">Custom_Out()<br>SetRecordPtr · SearchName<br>CheckOut · RetDP</div>
+  </div>
+  <div class="card c-prg">
+    <div class="card-title">PERSON.PRG</div>
+    <div class="card-sub">② 고객 등록/조회</div>
+    <div class="card-fn">PersonManager()<br>NewOrModiPerson()<br>FindPerson · CreateBrowse</div>
+  </div>
+  <div class="card c-prg">
+    <div class="card-title">V_C_IO.PRG</div>
+    <div class="card-sub">③ 현상소 접수/출고</div>
+    <div class="card-fn">ViewCustIO()<br>JustBrowse · ViewDetail<br>RetDP · CreateOB</div>
+  </div>
+  <div class="card c-prg">
+    <div class="card-title">PAYTODP.PRG</div>
+    <div class="card-sub">③ 현상소 대금</div>
+    <div class="card-fn">PayToDP()<br>JustBrowse · ViewDetail<br>REcalc · ChangeDate</div>
+  </div>
+  <div class="card c-prg">
+    <div class="card-title">D_CHECK.PRG</div>
+    <div class="card-sub">④ 일 마감</div>
+    <div class="card-fn">DayCheck()<br>PrnDayReport · CalcIncome<br>PrnSellReport · ReportCash</div>
+  </div>
+  <div class="card c-prg">
+    <div class="card-title">M_CHECK.PRG</div>
+    <div class="card-sub">④ 월 마감</div>
+    <div class="card-fn">MonthCheck()<br>MonthlyBackUp · BackUpPend<br>PackFinished · BackUpOld</div>
+  </div>
+</div>
+</div>
+
+<hr class="divider">
+
+<!-- View / Inquiry Modules -->
+<div class="section">
+<div class="section-header">조회 / 현황 모듈 <span class="badge badge-pink">4개 파일</span></div>
+<div class="row">
+  <div class="card c-view">
+    <div class="card-title">V_CUSTIN.PRG</div>
+    <div class="card-sub">접수 조회</div>
+    <div class="card-fn">ViewCustIn()<br>JustBrowse · FindByName<br>ModiPayAdvance · DispTotal</div>
+  </div>
+  <div class="card c-view">
+    <div class="card-title">V_PEND.PRG</div>
+    <div class="card-sub">미수 현황</div>
+    <div class="card-fn">ViewPendData()<br>SeekPerson · PrintListAll<br>DelFinished · RestoreDeleted</div>
+  </div>
+  <div class="card c-view">
+    <div class="card-title">V_T_WORK.PRG</div>
+    <div class="card-sub">총작업 현황</div>
+    <div class="card-fn">ViewTotalWork()<br>JustBrowse · FindByName<br>RetNoEnv · CreateOB</div>
+  </div>
+  <div class="card c-view">
+    <div class="card-title">F_MODI.PRG</div>
+    <div class="card-sub">고객별/다목적 조회</div>
+    <div class="card-fn">Find_Modi(1~6)<br>ChangeDate()</div>
+  </div>
+</div>
+</div>
+
+<hr class="divider">
+
+<!-- Shared / Utility -->
+<div class="section">
+<div class="section-header">공용 모듈 <span class="badge badge-amber">3개 파일</span></div>
+<div class="row">
+  <div class="card c-shared">
+    <div class="card-title">UFUNC.PRG</div>
+    <div class="card-sub">공용 유틸 함수 라이브러리</div>
+    <div class="card-fn">PATitle · dbUseNew · YesOrNo<br>BoxAlert · BoxMenu · HelpLine<br>FuncLine · BrowseKey · Skipper<br>IncreaseNameCode · SetEnviron</div>
+  </div>
+  <div class="card c-shared">
+    <div class="card-title">RECEV.PRG</div>
+    <div class="card-sub">주문 입력 윈도우</div>
+    <div class="card-fn">OrderWindow()<br>ReadGet · UpdateLine<br>AddOne · ABrowseBlock</div>
+  </div>
+  <div class="card c-shared">
+    <div class="card-title">CODEMAN.PRG</div>
+    <div class="card-sub">코드 편집 엔진 (구버전)</div>
+    <div class="card-fn">Regi_Code() — 구버전<br>REGICODE와 중복, 미사용 추정</div>
+  </div>
+</div>
+</div>
+
+<hr class="divider">
+
+<!-- DB Files -->
+<div class="section">
+<div class="section-header">DBF 데이터베이스 파일 <span class="badge badge-green">11개</span></div>
+<div class="db-grid">
+  <div class="card c-db">
+    <div class="card-title">PAAMT.DBF</div>
+    <div class="card-sub">접수(금액) 마스터</div>
+    <div class="card-fn">idx: PAAMTNO</div>
+  </div>
+  <div class="card c-db">
+    <div class="card-title">PAQTY.DBF</div>
+    <div class="card-sub">접수(수량) 명세</div>
+    <div class="card-fn">idx: PAQTYNO</div>
+  </div>
+  <div class="card c-db">
+    <div class="card-title">PERSON.DBF</div>
+    <div class="card-sub">고객 정보</div>
+    <div class="card-fn">idx: PSCODE, PSNAME</div>
+  </div>
+  <div class="card c-db">
+    <div class="card-title">CREDIT.DBF</div>
+    <div class="card-sub">외상/미수 거래</div>
+    <div class="card-fn">idx: CRDDATE, CRDCODE</div>
+  </div>
+  <div class="card c-db">
+    <div class="card-title">ORDER.DBF</div>
+    <div class="card-sub">작업코드 마스터</div>
+    <div class="card-fn">idx: ORDCODE</div>
+  </div>
+  <div class="card c-db">
+    <div class="card-title">PSIZE.DBF</div>
+    <div class="card-sub">규격코드 마스터</div>
+    <div class="card-fn">idx: SIZECODE</div>
+  </div>
+  <div class="card c-db">
+    <div class="card-title">PRICE.DBF</div>
+    <div class="card-sub">단가표</div>
+    <div class="card-fn">idx: PRICCODE</div>
+  </div>
+  <div class="card c-db">
+    <div class="card-title">DPINOUT.DBF</div>
+    <div class="card-sub">현상소 접수/출고</div>
+    <div class="card-fn">—</div>
+  </div>
+  <div class="card c-db">
+    <div class="card-title">DPMONEY.DBF</div>
+    <div class="card-sub">현상소 대금</div>
+    <div class="card-fn">idx: DPDATE</div>
+  </div>
+  <div class="card c-db">
+    <div class="card-title">ZIPCODE.DBF</div>
+    <div class="card-sub">우편번호</div>
+    <div class="card-fn">idx: ZIPCODE, ADDRESS</div>
+  </div>
+  <div class="card c-db">
+    <div class="card-title">MEMO.DBF</div>
+    <div class="card-sub">일일 메모</div>
+    <div class="card-fn">idx: MEMODATE</div>
+  </div>
+</div>
+</div>
+
+<hr class="divider">
+
+<!-- Minor / Misc -->
+<div class="section">
+<div class="section-header">보조 / 미사용 파일 <span class="badge badge-amber">4개</span></div>
+<div class="row">
+  <div class="card c-util">
+    <div class="card-title">RESERV.PRG</div>
+    <div class="card-sub">예약 기능 (미완성)</div>
+    <div class="card-fn">Reserve() — stub 상태</div>
+  </div>
+  <div class="card c-util">
+    <div class="card-title">DEDEMO.PRG</div>
+    <div class="card-sub">DBedit 데모</div>
+    <div class="card-fn">DbeditDemo() — 테스트용</div>
+  </div>
+  <div class="card c-util">
+    <div class="card-title">NEWMEMO.PRG</div>
+    <div class="card-sub">메모 유틸 (소형)</div>
+    <div class="card-fn">PAAMT 직접 USE</div>
+  </div>
+  <div class="card c-util">
+    <div class="card-title">LOSTA.PRG</div>
+    <div class="card-sub">누락 접수번호 탐색</div>
+    <div class="card-fn">standalone 스크립트</div>
+  </div>
+</div>
+</div>
+
+</div>
